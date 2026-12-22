@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c29aac5a8ee49a429015fe7e1373b4c, type: 3}
+  m_Name: AudioCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::Ghost.AudioCatalog
+  MenuMusic: {fileID: 8300000, guid: 2169f77045e17954ab66649cad8f7e33, type: 3}
+  MissionMusic: {fileID: 8300000, guid: af7c7a89f6408e646b3cf2e77d75bcfb, type: 3}
+  Alarm: {fileID: 8300000, guid: f43c6711586124f48a5fd47dee02b43b, type: 3}
+  FootstepWalkA: {fileID: 8300000, guid: 2fac1c6e35e394346b33fc1c6a5b464d, type: 3}
+  FootstepWalkB: {fileID: 8300000, guid: 84673d5425fe32b48939f497973b0fef, type: 3}
+  FootstepCrouch: {fileID: 8300000, guid: 6bf6666506c78554fa1ccdd123e53337, type: 3}
+  FootstepRun: {fileID: 8300000, guid: 0e305a9992ec1654ab4c47bf388cca30, type: 3}
+  UiHover: {fileID: 8300000, guid: 640920845a77f6742a2f497a1cc09f34, type: 3}
+  UiClick: {fileID: 8300000, guid: ab258888008e5944c8deb24fe02636b4, type: 3}
+  UiConfirm: {fileID: 8300000, guid: eb33b52e47e849442928979c74d46865, type: 3}
+  UiBack: {fileID: 8300000, guid: 633dbf37dea474344b7d88c545056862, type: 3}
+  StingWin: {fileID: 8300000, guid: fc05ce9b6d47a0642a3d3c116fefeb73, type: 3}
+  StingLose: {fileID: 8300000, guid: 8b6a8b82915ab7146b7aa241dd3f929d, type: 3}

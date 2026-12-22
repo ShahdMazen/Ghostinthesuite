@@ -1,0 +1,30 @@
+GHOST IN THE SUITE    /    EASY EDITION
+
+Extract the entire ZIP and open GhostInTheSuite.exe. Keep the data folders
+and DLLs beside the EXE. The title screen says EASY MODE.
+
+1. Select Start Mission. Choose Disguise if guards are your main concern.
+2. The ground floor is unguarded. Walk to the KEYCARD marker to the
+   right of reception and hold E for one second.
+3. Face the door on the left behind reception and press F. Hold E at the
+   INTEL marker in the west corridor. This gives you the whole safe code
+   and the location of the file. You can skip both offices.
+4. Return to the central hall, climb the stairs and turn right. Watch
+   for the upstairs guard. Open the safe room with F. Press E at the
+   safe and enter the four digits shown, including any initial zero.
+5. Go to the west security room. Hold E at the PANEL marker for two
+   seconds. Take the FILE in the central vault with E within 40 seconds.
+6. Follow the EXIT marker north. Use F on doors and step on the exit pad
+   within 90 seconds or before lockdown, whichever comes first.
+
+WASD moves, mouse looks, C crouches, Shift sprints. Press E to enter or
+leave a locker. Hold M for the map. Tab shows objectives. Esc pauses.
+The markers show direct distance. Use doors and stairs to reach them.
+
+The two upstairs cameras and the final corridor camera can catch you.
+A red light and a warning mean a camera sees you. From an empty meter,
+you have about 2.5 seconds to break sight before losing a chance.
+Move behind a wall or hide in a locker and wait for detection to drop.
+Q clears the alert and activates your chosen ability once. Disguise
+protects against guards for 12 seconds, Hack stops cameras for 20 seconds,
+and Jam blocks both for 6 seconds. G throws one of three decoys.

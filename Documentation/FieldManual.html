@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost in the Suite | Field manual</title>
+<style>
+*{box-sizing:border-box}body{background:#09121c;color:#d5e3ec;font:17px/1.55 "Segoe UI",sans-serif;margin:0 auto;max-width:1020px;padding:4vw}h1,h2,h3{color:white;line-height:1.15}h1{font-size:clamp(42px,7vw,78px);margin:.3em 0}h2{border-top:1px solid #365569;padding-top:22px;margin:2em 0 .8em}h3,small,b{color:#73ebd8}small{letter-spacing:.17em}figure{margin:1em 0;break-inside:avoid}img{width:100%;display:block}figcaption{font-size:14px;color:#adc5d8;margin-top:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:1.5em}li{margin:.6em 0}td{padding:9px;border-bottom:1px solid #365569}td:first-child{font-weight:bold;color:#f8d48e;min-width:130px}table{width:100%;border-collapse:collapse}article{background:#122334;padding:1em 1.4em;border-left:3px solid #73ebd8}@media(max-width:680px){section{display:block}}@media print{body{background:white;color:#152333;font-size:11pt}h1,h2,h3,b,small,td:first-child,figcaption{color:#145266}article{background:white}h2{break-after:avoid}table,article{break-inside:avoid}}
+</style>
+<small>FALL 2026 &nbsp; / &nbsp; GAME PROJECT &nbsp; / &nbsp; LESS IS MORE</small>
+<h1>Ghost in the Suite</h1>
+<small>AETHER CORP &nbsp; / &nbsp; THE RESTRICTED OFFICE</small>
+<p>You have ten minutes to get inside AETHER CORP, find out where a confidential server file is stored and carry it through the emergency exit. From the cold lobby to the upstairs vault, patrols and sweeping cameras turn a short route into a series of decisions. A locker can buy you time. A decoy can draw a guard away from the one cabinet you still need.</p>
+<p>Each run begins with a commitment. Choose one ability and decide when to spend its single use. You can search quietly or hurry through a drawer while your detection meter climbs. The closer you get to the file, the more tempting it becomes to risk a noisy shortcut.</p>
+<figure><img src="Screenshots/Lobby.png" alt="The operative in the AETHER CORP lobby"><figcaption>01 &nbsp; Entry. Watch the patrol before crossing the lobby.</figcaption></figure>
+<h2>Start a run</h2>
+<p>On Windows, extract the entire ZIP and open <b>GhostInTheSuite.exe</b> alongside its data folder and DLLs. Select <b>Start Mission</b>, read the briefing and hold M to review the floor plan. Choose one ability, then deploy.</p>
+<figure><img src="Screenshots/Choice.png" alt="Disguise, Hack and Jam cards"><figcaption>Loadout selection. Each ability has one use.</figcaption></figure>
+<article><b>Disguise</b> gives you 12 seconds out of guard sight. Cameras still work.<br><b>Hack</b> interrupts camera feeds for 20 seconds. Watch for guards.<br><b>Jam</b> blocks both for 6 seconds. Save it for a short exposed crossing.</article>
+<p>Q clears detection and the current alarm. Use it before the meter fills. You cannot recover a lost chance with Q or change abilities during the run.</p>
+<h2>Keyboard and mouse</h2>
+<table>
+<tr><td>W A S D / Mouse</td><td>Move and look around. Aim at a door before using F.</td></tr>
+<tr><td>Shift / C</td><td>Hold to sprint or crouch. Crouch near guards.</td></tr>
+<tr><td>F</td><td>Open or close a door.</td></tr>
+<tr><td>E</td><td>Hold to search or operate the panel. Tap to enter or leave a locker, use the safe or take the file.</td></tr>
+<tr><td>Shift + E</td><td>Search in 0.8 seconds instead of 2. The noise gauge rises and nearby guards can investigate.</td></tr>
+<tr><td>G / Q</td><td>Throw one of three decoys or spend your single ability.</td></tr>
+<tr><td>M / Tab / Esc</td><td>Hold for the map, toggle objectives, or close an overlay and pause from gameplay.</td></tr>
+</table>
+<h2>Route through the facility</h2>
+<ol>
+<li>Pass through the lobby. Search marked cabinets in the corridors and both office wings for a keycard, two code fragments and a file location. Their positions change each run.</li>
+<li>Take the central stairs. Open the east safe room with F once you have the keycard. At the safe press E, read the fragments in A–B order and enter all four digits, including any leading zero. A wrong answer adds 10 detection and locks the keypad for five seconds.</li>
+<li>In the west security room, hold E at the panel for four seconds. Head to the central vault and take the file during the 40-second shutdown. If the cameras restart, wait for the panel to recharge and try again.</li>
+<li>Follow the north corridor, open the emergency door and step onto the extraction pad. You have 90 seconds or the remaining lockdown time, whichever is shorter.</li>
+</ol>
+<section><figure><img src="Screenshots/04_office_wing.png" alt="Office wing"><figcaption>02 &nbsp; The offices contain cover and searchable cabinets.</figcaption></figure><figure><img src="Screenshots/Safe.png" alt="Safe keypad"><figcaption>03 &nbsp; Combine the fragments to open the safe.</figcaption></figure></section>
+<figure><img src="Screenshots/Exit.png" alt="Illuminated EXIT sign above the emergency door"><figcaption>Follow the green EXIT sign through the final corridor.</figcaption></figure>
+<h2>Getting caught and scoring</h2>
+<p>Each capture costs one of three chances. You return to the entrance with your intel, and security escalates. Losing the last chance or running out of time ends the run. Retry to replay this level or return to the menu to change your ability.</p>
+<p>Escape earns 500 points plus one per remaining lockdown second, 200 per remaining chance and 50 per unused decoy. Rank S starts at 1,400, A at 1,100 and B at 800. Lower scores earn C.</p>
+<figure><img src="Screenshots/Results.png" alt="Successful extraction score"><figcaption>04 &nbsp; Extraction. The result screen rewards speed, stealth and restraint. Score shown is from a scripted test run.</figcaption></figure>
+<h2>Design and implementation</h2>
+<p>Hitman and Splinter Cell inspired the emphasis on observing patrols and choosing a route. Here, “Less Is More” works at two scales. A single ability shapes the entire plan, while a single key changes the risk of each search. Saving a decoy even increases your score. The same compact office offers a fresh route when the intel moves.</p>
+<p>Unity renders a third-person 3D level with collision surfaces, hinged doors, animated security cameras and alarm lighting. Guards follow navigation mesh routes and switch between patrol, investigation, chase and return states. Sight, player noise and thrown decoys influence those transitions.</p>
+</html>

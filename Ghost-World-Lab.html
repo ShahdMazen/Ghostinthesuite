@@ -1,0 +1,39 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تدريب بناء المستوى</title>
+<style>body{margin:auto;max-width:900px;padding:4vw;background:#0b1722;color:#e6f2ff;font:17px/1.8 Tahoma,Arial}h1,h2,b,summary,a{color:#74e5c3}section,details{background:#152b3c;padding:16px;margin:10px 0;border-radius:12px}summary,button{cursor:pointer}input{vertical-align:middle;accent-color:#76e6cb;width:58%;direction:ltr}label{display:block}output{color:#ffd878}svg{width:100%;max-height:440px}pre{direction:ltr;overflow:auto;background:#091827;padding:10px;font-size:14px}button{margin:5px;padding:8px;border:none;border-radius:6px;background:#8de7d2}text{fill:white;font:12px Arial;text-anchor:middle}rect{fill:#244961;stroke:#82cabc}g{cursor:pointer}g:hover rect{fill:#296c65}</style>
+<body>GHOST IN THE SUITE &nbsp; / &nbsp; UNITY LAB
+<h1>معمل المناقشة • بناء العالم</h1>
+رسم تعليمي بالأبعاد الموجودة في كود المشروع. التجارب هنا مستقلة عن Unity ومش بتغيّر اللعبة.
+<section><h2>١ · الخريطة من فوق</h2>اضغطي على منطقة عشان تعرفي مكانها في الكود. اتجاه +Z لفوق و+X لليمين. المستطيلات بتمثل الأرضيات من غير الأثاث والحيطان.
+<svg viewBox="0 0 340 530" id="map" dir="ltr"></svg><div id="info"></div></section>
+<section><h2>٢ · عمود واقف على أرض اللوبي</h2>المطلوب عمود ارتفاعه ٣ وعرضه ١ عند X = ٤. خلي قاعدته تلمس الأرض بالظبط. الرسم من الأمام، وZ ثابت عند ٦. جرّبي الأول تحركي الارتفاع لوحده.
+<svg viewBox="0 0 600 205" dir="ltr"><rect x="24" y="43.8" width="552" height="105.8" style="fill:#0b1722"/><rect x="24" y="150" width="552" height="4.6"/><rect id="bar" style="fill:#f3b45e"/><text x="300" y="25">LOBBY • ceiling Y = 4.6</text><text x="300" y="174">floor Y = 0</text></svg>
+<div id="sliders"></div><div id="answer"></div><pre id="code"></pre><button onclick="resetLab()">إعادة التجربة</button>
+<details><summary>ليه العمود بيغوص؟</summary>مركز المكعب في نصه. القاعدة = مركز Y ناقص نصف الارتفاع. لما الارتفاع ٣ لازم المركز يبقى ١٫٥. ده بافتراض إن الأب مفيهوش دوران أو تغيير مقياس أو إزاحة وإن الأرض عند صفر.</details></section>
+<h2>٣ · امتحان عملي قصير</h2>حاولي تنفذي كل سؤال في نسخة من المشهد قبل ما تفتحي الحل.
+<details><summary>١. ضيفي حاجز طوله ٤ وارتفاعه ٢ وسُمكه ٠٫٤.</summary>اعملي Cube في نسخة المشهد. خلي Scale بالترتيب (4,2,0.4) وPosition (4,1,6). اتأكدي إن Box Collider مفعّل وIs Trigger مقفول. جرّبي تمشي فيه. لو هيبقى عائق دائم على مسار الحارس راجعي الـ NavMesh واعملي Bake للنسخة التدريبية.</details>
+<details><summary>٢. ضيفي كنبة بنفس شكل الموجودة ولفّيها.</summary>اختاري Lobby_Sofa_W من Hierarchy، اعملي Ctrl+D وحركي النسخة بـ W بعيد عن الأصل. E للدوران في المحرر. خلي Rotation Y يساوي 90 بدل -90 لعكس الاتجاه. راجعي عدم تداخلها مع الكنبة الشرقية. متعمليش Apply على الأصل لو التعديل لنسخة واحدة.</details>
+<details><summary>٣. زودي ارتفاع الحائط الشرقي لوحده لخمسة مع تثبيت القاعدة.</summary>ابحثي عن Lobby_Wall_East. خلي Scale Y = 5 وPosition Y = 2.5. ارتفاع السقف لسه زي ما هو. تغيير h في BuildLobby هيأثر على عناصر كتير عشان كده لو المطلوب حائط واحد عدلي العنصر نفسه.</details>
+<details><summary>٤. زودي عدد درجات السلم لعشرة من غير ما تغيري الطول والارتفاع.</summary>في BuildCorridors الارتفاع الكلي 1.76 والطول 4. خلي stepCount يساوي 10 وtread يساوي 4f / stepCount. rise محسوبة تلقائيًا وتساوي 0.176. أول مركز يبقى عند 34 + نصف عمق الدرجة. استخدمي 34f + (i + 0.5f) * tread لحساب zPos. راجعي أي عناصر ثابتة حوالين السلم واختبري صعود اللاعب والحارس. متشغليش مولّد المستوى على مشروع التسليم.</details>
+<details><summary>٥. خلي ضوء في اللوبي أحمر.</summary>ابحثي عن Lobby_Light_Center، افتحي العناصر التابعة واختاري مكوّن Light المطلوب. غيّري Color وIntensity. لو جسم اللمبة نفسه فضل أبيض راجعي خامة Emission. جرّبي في Play، وراجعي نوع الإضاءة والـ Bake لو التأثير ثابت.</details>
+<details><summary>٦. ليه الحارس بيحاول يعدي من حاجز جديد؟</summary>افحصي الـ Collider للاعب، وراجعي إن Navigation بيجمع العائق وإن سطح المشي اتحدث. الـ NavMesh القديم ممكن يكون متبني قبل إضافة الحاجز. راجعي نقاط الدورية بعد التعديل.</details>
+<details><summary>٧. اختصري التفتيش العادي لثانية ونص. السريع هيبقى كام؟</summary>ابحثي عن searchHoldSeconds في MainLevelGameFlowBridge. لو المكوّن موجود على كائن محفوظ عدلي Inspector، ولو بيتضاف وقت التشغيل راجعي القيمة الافتراضية في الكود. السريع 1.5 ÷ 2.5 = 0.6 ثانية. اختبري من غير Shift وبـ Shift.</details>
+<a href="Ghost-Discussion-AR.html">مراجعة باقي الأنظمة والسكربتات</a>
+<script>
+const el=id=>document.getElementById(id)
+for(const [name,x,z,w,d,line] of [['Lobby',0,8,24,16,196],['Corridors',0,25,24,18,288],['West',-19,25,14,18,381],['East',19,25,14,18,412],['Stairs',0,36,4.4,4,316],['Restricted',0,47,28,18,460],['Final',0,64,9,16,537],['Exit',0,77,14,10,575]]){
+let X=170+x*6,Y=510-z*6
+el('map').insertAdjacentHTML('beforeend','<g><rect x="'+(X-w*3)+'" y="'+(Y-d*3)+'" width="'+w*6+'" height="'+d*6+'"/><text x="'+X+'" y="'+(Y+4)+'">'+(name=='Stairs'?'↑':name)+'</text></g>')
+el('map').lastElementChild.onclick=()=>el('info').innerHTML='<b dir="ltr">'+name+' • MainLevelSceneBuilder.cs L'+line+'</b><pre>Center X,Z = ('+x+', '+z+')    Size X,Z = '+w+' × '+d+'\nZ range = '+(z-d/2)+' → '+(z+d/2)+'</pre>'
+}
+el('map').firstElementChild.onclick()
+for(let [id,min,max] of [['X',-10,10],['Y',0,4],['Height',0.5,5],['Width',0.5,3]])el('sliders').insertAdjacentHTML('beforeend','<label dir="ltr">'+id+' <input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="0.1" oninput="draw()"> <output id="'+id+'o"></output></label>')
+function draw(){
+let [x,y,h,w]=['X','Y','Height','Width'].map(k=>Number(el(k+'o').value=el(k).value))
+for(let [k,v] of Object.entries({x:300+23*(x-w/2),y:150-23*(y+h/2),height:23*h,width:23*w}))el('bar').setAttribute(k,v)
+let b=y-h/2
+el('answer').textContent=(b<0?'العمود غاطس':b>0?'العمود طاير':'القاعدة على الأرض')+' • Y القاعدة = '+b.toFixed(2)+(y+h/2>4.6?' • عدى السقف':'')+(x==4&&y==1.5&&h==3&&w==1?' ✓ المهمة تمت':'')
+el('code').textContent='pillar.transform.position = new Vector3('+x+'f, '+y+'f, 6f);\npillar.transform.localScale = new Vector3('+w+'f, '+h+'f, 1f);'
+}
+function resetLab(){['X','Y','Height','Width'].forEach((k,i)=>el(k).value=[0,1,2,1][i]);draw()} resetLab()
+</script></body></html>
